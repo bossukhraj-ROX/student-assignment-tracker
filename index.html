@@ -11,11 +11,13 @@
 body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:linear-gradient(160deg,#f3faf3 0%,#eaf4ec 55%,#e2efe4 100%);-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 .nav{position:sticky;top:14px;z-index:20;margin-top:14px}
-.navin{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border:1px solid rgba(20,83,45,.10);border-radius:999px;padding:10px 14px 10px 18px;box-shadow:0 18px 45px rgba(20,83,45,.14)}
+.navin{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.54);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.82);border-radius:999px;padding:10px 14px 10px 18px;box-shadow:0 12px 38px rgba(20,83,45,.14),inset 0 1px 0 rgba(255,255,255,.92)}
+.navin::before{content:"";position:absolute;inset:1px 1px auto;height:55%;border-radius:999px 999px 50% 50%;opacity:.65;background:linear-gradient(100deg,rgba(255,255,255,.76),rgba(255,255,255,.08));pointer-events:none}
+.navin>*{position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;letter-spacing:.10em;font-size:14px;color:var(--green)}
 .logo{width:32px;height:32px;border-radius:50%;background:var(--green);color:#bbf7d0;display:grid;place-items:center;font-size:12px}
-.navprice{background:var(--green);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;font-size:14px}
-.navsupport{font-weight:600;font-size:14px;color:var(--green);padding:8px 10px}
+.navprice{background:linear-gradient(135deg,#1d6f3f,var(--green));color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;font-size:14px;border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px rgba(20,83,45,.25)}
+.navsupport{font-weight:600;font-size:14px;color:var(--green);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.85);-webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%)}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 34px}
 .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--green)}
 .badge i{width:7px;height:7px;border-radius:50%;background:var(--mint);display:inline-block}
@@ -24,7 +26,7 @@ h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(44px,7vw,74px);li
 .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;padding:17px 28px;border-radius:999px;font-weight:700;font-size:16px;box-shadow:0 14px 30px rgba(20,83,45,.25)}
 .cta:hover{background:var(--green2)}.cta .arr{color:#bbf7d0}
-.ghost{display:inline-flex;background:rgba(255,255,255,.9);border:1px solid var(--line);color:var(--green);padding:16px 24px;border-radius:999px;font-weight:700;font-size:15px}
+.ghost{display:inline-flex;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);color:var(--green);padding:16px 24px;border-radius:999px;font-weight:700;font-size:15px;-webkit-backdrop-filter:blur(14px) saturate(145%);backdrop-filter:blur(14px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px rgba(20,83,45,.10)}
 .fine{font-size:12.5px;color:var(--muted);max-width:520px;margin-top:16px;line-height:1.6}
 .stage{position:relative;min-height:440px}
 .sheet{background:var(--paper);border-radius:20px;box-shadow:0 30px 70px rgba(20,83,45,.20);border:1px solid var(--line);padding:20px;position:relative;z-index:2}
@@ -77,7 +79,7 @@ footer{padding:0 0 40px;text-align:center;color:var(--muted);font-size:13px;line
 </head>
 <body>
 <div class="wrap">
-<nav class="nav"><div class="navin"><a class="brand" href="#top"><span class="logo">AT</span> ASSIGNMENT TRACKER</a><span class="navprice">£4.99</span><a class="navsupport" href="mailto:bossukhraj@gmail.com">Support</a></div></nav>
+<nav class="nav"><div class="navin"><a class="brand" href="#top"><span class="logo">AT</span> ASSIGNMENT TRACKER</a><span class="navprice">£4.99</span><a class="navsupport" href="support.html">Support</a></div></nav>
 
 <header class="hero" id="top">
 <div>
@@ -85,7 +87,7 @@ footer{padding:0 0 40px;text-align:center;color:var(--muted);font-size:13px;line
 <h1>Every deadline. One simple tracker.</h1>
 <p class="sub">Stop relying on memory and random notes. Essays, exams and revision sessions in one clean sheet — so you always know what’s next.</p>
 <div class="ctas"><a class="cta" href="https://buy.stripe.com/9B63cpf8C3EX5nH84lbMQ0e">Get the tracker — £4.99 <span class="arr">→</span></a><a class="ghost" href="#inside">See what's inside</a></div>
-<p class="fine">Digital product, supplied straight after payment. By paying you agree supply starts immediately. Works in Google Sheets and Excel. Faulty file? Email bossukhraj@gmail.com.</p>
+<p class="fine">Digital product, supplied straight after payment. By paying you agree supply starts immediately (see <a href="terms.html" style="text-decoration:underline">Terms</a>). Works in Google Sheets and Excel. Faulty file? Email roxhelpp@gmail.com.</p>
 </div>
 <div class="stage" aria-label="Preview of the assignment tracker, exam countdown and revision log">
 <div class="count"><div style="font-size:11px;letter-spacing:.14em;font-weight:800;color:#15803d">EXAM COUNTDOWN</div><div class="big">12 weeks</div><div>Learn → practice → timed papers</div></div>
@@ -149,11 +151,11 @@ footer{padding:0 0 40px;text-align:center;color:var(--muted);font-size:13px;line
 <details><summary>What do I actually get?</summary><p>Two CSV downloads (assignment tracker + revision log) plus exam countdown plans, grade guide and weekly checklist on the pack page. Open in Google Sheets or Excel.</p></details>
 <details><summary>When do I get it?</summary><p>Straight after payment — the pack page opens automatically with your downloads.</p></details>
 <details><summary>Do I need Excel?</summary><p>No. Google Sheets (free) opens the files perfectly, as does Excel or Numbers.</p></details>
-<details><summary>What if a file does not work?</summary><p>Email bossukhraj@gmail.com and it will be fixed or replaced.</p></details>
+<details><summary>What if a file does not work?</summary><p>Email roxhelpp@gmail.com and it will be fixed or replaced.</p></details>
 </div></section>
 
 <div class="final"><h2>One sheet that shows the truth. Then just work down it.</h2><p>Set up in 2 minutes, organised for the whole term.</p><a class="cta" href="https://buy.stripe.com/9B63cpf8C3EX5nH84lbMQ0e">Get the tracker — £4.99 <span class="arr">→</span></a></div>
 </div>
-<footer>Assignment &amp; Revision Tracker · Instant delivery after payment · For personal use only<br/><a href="mailto:bossukhraj@gmail.com">Support: bossukhraj@gmail.com</a> · <a href="https://mealmatestudent.vercel.app/">MealMate</a> · <a href="https://rox-wallpaper-store.vercel.app/">ROX</a> · © 2026</footer>
+<footer>Assignment &amp; Revision Tracker · Instant delivery after payment · For personal use only<br/><a href="mailto:roxhelpp@gmail.com">Support: roxhelpp@gmail.com</a> · <a href="https://mealmatestudent.vercel.app/">MealMate</a> · <a href="https://rox-wallpaper-store.vercel.app/">ROX</a> · <a href="support.html">Support</a> · <a href="terms.html">Terms</a> · © 2026</footer>
 </body>
 </html>
