@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assignment &amp; Revision Tracker — Your Pack</title>
+  <style>
+    :root{--ink:#1a1d21;--muted:#5a626d;--paper:#fbfcfd;--line:#d7dee8;--green:#1f7a4a;--bg:#eef1f4;}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:900px;margin:0 auto;padding:32px 20px 80px}
+    .top{background:#12251b;color:#eaf5ee;padding:28px;border-radius:14px;margin-bottom:24px}
+    .top h1{margin:0 0 6px;font-size:32px;line-height:1.2}.top p{margin:0;color:#bcd6c6;font-size:15px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px;margin:18px 0}
+    h2{font-size:26px;margin:0 0 8px}h3{font:700 15px system-ui,sans-serif;margin:22px 0 8px;color:var(--green);text-transform:uppercase;letter-spacing:.06em}
+    p,li{font-size:15px;line-height:1.8;color:#262a30}.muted{color:var(--muted)}
+    table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0}
+    th,td{border:1px solid var(--line);padding:10px;text-align:left}th{background:#eef5f0}
+    .btn{display:inline-block;background:var(--green);color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;margin:6px 8px 6px 0}
+    .tip{background:#eef7f1;border-left:4px solid var(--green);padding:14px 16px;margin:14px 0;font-size:14px;line-height:1.7;color:#274435}
+    code{background:#eef1f4;padding:2px 6px;border-radius:4px;font-size:14px}
+    @media print{body{background:#fff}.card{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>Assignment &amp; Revision Tracker</h1>
+      <p>Thank you for your purchase. Download the two CSV files below, open them in Google Sheets or Excel, and delete the example rows.</p>
+      <p style="margin-top:14px">
+        <a class="btn" href="assignment-tracker.csv" download>Download Assignment Tracker (.csv)</a>
+        <a class="btn" href="revision-log.csv" download>Download Revision Log (.csv)</a>
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>1. Assignment Tracker</h2>
+      <p class="muted">One row per piece of work. Status: Not Started / In Research / Drafting / Submitted. Update the “Next Step” every time you sit down.</p>
+      <table>
+        <tr><th>Module</th><th>Assignment Title</th><th>Deadline</th><th>Weight %</th><th>Status</th><th>Next Step</th><th>Grade %</th></tr>
+        <tr><td>Contract Law</td><td>Essay 1</td><td>2026-11-14</td><td>30</td><td>In Progress</td><td>Finish case research</td><td></td></tr>
+        <tr><td>Tort Law</td><td>Problem Question</td><td>2026-12-02</td><td>40</td><td>Not Started</td><td>Read week 5–7 cases</td><td></td></tr>
+        <tr><td>Public Law</td><td>MCQ Test</td><td>2026-10-20</td><td>10</td><td>Submitted</td><td>Await result</td><td>68</td></tr>
+      </table>
+      <div class="tip"><strong>Golden rule:</strong> sort by deadline every Monday. Work on the nearest deadline first, unless a bigger weight is due soon after.</div>
+      <h3>Google Sheets tip</h3>
+      <p>In Google Sheets: Freeze the top row (View → Freeze → 1 row). Add filters (Data → Create a filter) so you can see only “Not Started”.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Exam Countdown Planner</h2>
+      <h3>12-week plan (per exam)</h3>
+      <ul>
+        <li><strong>Weeks 12–9:</strong> learn content properly, make notes/flashcards.</li>
+        <li><strong>Weeks 8–5:</strong> practice questions mixed with review of weak topics.</li>
+        <li><strong>Weeks 4–2:</strong> past papers under timed conditions.</li>
+        <li><strong>Week 1:</strong> light review only, sleep well, pack bag the day before.</li>
+      </ul>
+      <h3>4-week emergency plan</h3>
+      <ul>
+        <li><strong>Week 4:</strong> list every topic, rate confidence 1–5, start lowest first.</li>
+        <li><strong>Week 3:</strong> practice questions daily, revisit mistakes.</li>
+        <li><strong>Week 2:</strong> 2–3 timed past papers total.</li>
+        <li><strong>Week 1:</strong> summaries, formula/case lists, early nights.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Revision Session Log</h2>
+      <table>
+        <tr><th>Date</th><th>Module / Topic</th><th>Minutes</th><th>Pomodoros</th><th>Confidence 1–5</th><th>Revisit?</th></tr>
+        <tr><td>2026-10-01</td><td>Contract — Offer &amp; Acceptance</td><td>50</td><td>2</td><td>3</td><td>Yes — case law</td></tr>
+        <tr><td>2026-10-02</td><td>Tort — Duty of Care</td><td>25</td><td>1</td><td>4</td><td>No</td></tr>
+      </table>
+      <p><strong>Pomodoro:</strong> 25 minutes focused work, 5 minutes break. After 4 rounds, take 15–20 minutes off.</p>
+      <div class="tip">If confidence is 1–2 two sessions in a row, change method: flashcards → practice question → explain it out loud.</div>
+    </div>
+
+    <div class="card">
+      <h2>4. Grade Calculator</h2>
+      <p><strong>Weighted grade</strong> = (mark × weight %) ÷ 100 for each piece, then add them up.</p>
+      <p>Example: Essay 68% × 30% = 20.4 points. Problem question 55% × 40% = 22.0. MCQ 72% × 10% = 7.2. Coursework so far = 49.6 out of 80. Remaining 20% exam: to reach 60 overall you need 10.4 ÷ 20% = 52% in the exam.</p>
+      <h3>“What do I need?” formula</h3>
+      <p><code>Needed = (Target overall − points so far) ÷ remaining weight</code></p>
+      <p>Do this for each module once grades come back. It tells you exactly how hard to push in the exam.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Weekly Checklist (printable)</h2>
+      <ul>
+        <li>Due this week: ______________________</li>
+        <li>Due next week (start now): ______________________</li>
+        <li>Revision blocks booked: Mon ___ Tue ___ Wed ___ Thu ___ Fri ___</li>
+        <li>One priority per day: ______________________</li>
+        <li>Something to ask tutor / seminar: ______________________</li>
+      </ul>
+      <p class="muted">Print this page or copy it into your tracker app. Spend 10 minutes on Monday, then just follow it.</p>
+    </div>
+
+    <div class="card">
+      <h2>Setup in 2 minutes</h2>
+      <ol style="font-size:15px;line-height:1.8;color:#262a30;padding-left:20px">
+        <li>Download both CSV files above.</li>
+        <li>Open in Google Sheets/Excel. Delete example rows.</li>
+        <li>Add every assignment for the term from your module handbooks.</li>
+        <li>Add your exam dates and work backwards using the countdown plan.</li>
+        <li>Log each revision session. Review the sheet every Monday.</li>
+      </ol>
+      <p class="muted" style="margin-top:16px">For personal use only. Questions: bossukhraj@gmail.com</p>
+    </div>
+  </div>
+</body>
+</html>
