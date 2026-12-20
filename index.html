@@ -1,103 +1,158 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Assignment &amp; Revision Tracker | Never Miss a Deadline Again</title>
-  <meta name="description" content="A simple UK student tracker for assignments, exam countdown, revision sessions and grades. Spreadsheet + printable pack, £4.99, instant download." />
-  <style>
-    :root{--bg:#0d1117;--card:#161b22;--text:#f0f2f5;--muted:#a7b0bd;--green:#3fb97a;--line:#2a313c;--accent:#6cb6ff;}
-    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at top,#12251b 0%,var(--bg) 60%);color:var(--text);line-height:1.6}
-    .wrap{max-width:920px;margin:0 auto;padding:48px 24px 80px}
-    .badge{display:inline-block;color:var(--green);border:1px solid #2b5a3f;padding:6px 14px;border-radius:999px;font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-    h1{font-size:clamp(36px,7vw,64px);line-height:1.05;margin:20px 0 16px;font-weight:800;letter-spacing:-.02em}
-    .lead{font-size:20px;color:var(--muted);max-width:720px;margin:0 0 28px}
-    .cta{display:inline-block;background:var(--green);color:#08110c;padding:16px 28px;border-radius:8px;text-decoration:none;font:700 16px/1 system-ui,sans-serif}
-    .cta:hover{filter:brightness(1.07)}
-    .price{margin-left:14px;color:var(--muted);font:14px system-ui,sans-serif}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:44px 0}
-    .card{background:var(--card);border:1px solid var(--line);padding:24px;border-radius:14px}
-    .card h3{margin:0 0 8px;font:700 18px system-ui,sans-serif}
-    .card p{margin:0;color:var(--muted);font:15px/1.7 system-ui,sans-serif}
-    .kicker{color:var(--accent);font:600 13px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-    .section{margin-top:52px}.section h2{font-size:34px;margin:0 0 14px}
-    ul{color:var(--muted);font:16px/1.9 system-ui,sans-serif;padding-left:20px}
-    .proof{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font:14px system-ui,sans-serif}
-    .proof b{color:var(--text);display:block;font-size:22px;margin-bottom:4px}
-    .footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);color:#828c9a;font:13px system-ui,sans-serif}
-    .note{background:#111a14;border:1px solid #2b5a3f;color:#cfe8d8;padding:18px 20px;border-radius:12px;font:14px/1.7 system-ui,sans-serif;margin-top:28px}
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Assignment &amp; Revision Tracker | Never Miss a Deadline Again</title>
+<meta name="description" content="UK student tracker for assignments, exam countdown, revision sessions and grades. Google Sheets and Excel CSVs, £4.99 instant download."/>
+<style>
+:root{--ink:#12211a;--green:#14532d;--green2:#166534;--mint:#16a34a;--muted:#5b6b62;--paper:#fff;--line:#dbe7dd;--bg:#f2f7f2;}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:linear-gradient(160deg,#f3faf3 0%,#eaf4ec 55%,#e2efe4 100%);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.nav{position:sticky;top:14px;z-index:20;margin-top:14px}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border:1px solid rgba(20,83,45,.10);border-radius:999px;padding:10px 14px 10px 18px;box-shadow:0 18px 45px rgba(20,83,45,.14)}
+.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-weight:700;letter-spacing:.10em;font-size:14px;color:var(--green)}
+.logo{width:32px;height:32px;border-radius:50%;background:var(--green);color:#bbf7d0;display:grid;place-items:center;font-size:12px}
+.navprice{background:var(--green);color:#fff;font-weight:700;padding:8px 16px;border-radius:999px;font-size:14px}
+.navsupport{font-weight:600;font-size:14px;color:var(--green);padding:8px 10px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 34px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--green)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--mint);display:inline-block}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(44px,7vw,74px);line-height:1.02;margin:22px 0 16px;color:var(--green)}
+.sub{font-size:20px;line-height:1.55;color:var(--muted);max-width:520px;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;padding:17px 28px;border-radius:999px;font-weight:700;font-size:16px;box-shadow:0 14px 30px rgba(20,83,45,.25)}
+.cta:hover{background:var(--green2)}.cta .arr{color:#bbf7d0}
+.ghost{display:inline-flex;background:rgba(255,255,255,.9);border:1px solid var(--line);color:var(--green);padding:16px 24px;border-radius:999px;font-weight:700;font-size:15px}
+.fine{font-size:12.5px;color:var(--muted);max-width:520px;margin-top:16px;line-height:1.6}
+.stage{position:relative;min-height:440px}
+.sheet{background:var(--paper);border-radius:20px;box-shadow:0 30px 70px rgba(20,83,45,.20);border:1px solid var(--line);padding:20px;position:relative;z-index:2}
+.sheet h4{margin:0 0 4px;font-family:Georgia,serif;color:var(--green);font-size:18px}
+.sheet .sm{font-size:12px;color:var(--muted);margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th{text-align:left;background:#e9f4ec;color:var(--green);padding:8px}td{padding:8px;border-top:1px solid #edf3ee}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.p1{background:#fdf0d5;color:#8a6a1f}.p2{background:#e8f0ea;color:var(--green)}.p3{background:#dcfce7;color:#166534}
+.count{position:absolute;right:-8px;top:-26px;z-index:3;width:200px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 20px 45px rgba(20,83,45,.20);font-size:12px;line-height:1.6}
+.count b{color:var(--green)}.count .big{font-family:Georgia,serif;font-size:26px;color:var(--green);line-height:1.1}
+.rev{position:absolute;left:-16px;bottom:-4px;z-index:3;width:255px;background:var(--green);color:#fff;border-radius:18px;padding:18px;box-shadow:0 24px 50px rgba(20,83,45,.35)}
+.rev .k{font-size:11px;letter-spacing:.14em;color:#bbf7d0;font-weight:800}
+.rev .big{font-family:Georgia,serif;font-size:30px;margin:4px 0 2px}
+.rev .s{font-size:12px;color:#c8e6d2;line-height:1.55}
+.pricebadge{position:absolute;right:16px;bottom:-18px;z-index:4;background:var(--green);color:#fff;border-radius:16px;padding:13px 18px;box-shadow:0 18px 40px rgba(20,83,45,.35)}
+.pricebadge .p{font-family:Georgia,serif;font-size:24px;line-height:1}.pricebadge .o{font-size:10px;letter-spacing:.14em;color:#bbf7d0;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:26px 0 8px}
+.stat{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center}
+.stat b{font-family:Georgia,serif;font-size:24px;color:var(--green);display:block}.stat span{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+section{padding:56px 0 8px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:#15803d;text-transform:uppercase;text-align:center}
+h2{font-family:Georgia,serif;font-size:clamp(30px,5vw,44px);text-align:center;color:var(--green);margin:10px 0 12px;line-height:1.15}
+.lead2{text-align:center;color:var(--muted);font-size:17px;max-width:640px;margin:0 auto 30px;line-height:1.6}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 40px rgba(20,83,45,.08)}
+.panel h3{margin:14px 0 6px;font-size:17px;color:var(--green)}.panel p{margin:0;font-size:14px;color:var(--muted);line-height:1.65}
+.mini{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fbfefb;font-size:12.5px;line-height:1.7}
+.mini b{color:var(--green)}.mini .g{color:#15803d;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:20px;padding:26px}
+.step .n{font-family:Georgia,serif;font-size:38px;color:var(--mint)}.step h3{margin:8px 0;color:var(--green)}.step p{margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+.inside{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.item{display:flex;gap:12px;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:16px;padding:18px}
+.item .ic{width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:var(--green);color:#bbf7d0;display:grid;place-items:center;font-weight:800;font-size:14px}
+.item h4{margin:2px 0 4px;font-size:15px;color:var(--green)}.item p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.stores{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.store{border-radius:18px;padding:20px;color:#fff;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.store b{font-family:Georgia,serif;font-size:19px}.store span{font-size:13px;opacity:.88}.store .pr{font-weight:800;margin-top:6px;font-size:14px}
+.s1{background:linear-gradient(140deg,#14532d,#166534)}.s2{background:linear-gradient(140deg,#33240f,#92600f)}.s3{background:linear-gradient(140deg,#14213d,#1d2f52)}.s4{background:linear-gradient(140deg,#1e3a8a,#2563eb)}
+.faq{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:20px;padding:8px 26px}
+.faq details{padding:18px 0;border-bottom:1px solid #e6efe7}.faq details:last-child{border-bottom:0}
+.faq summary{font-weight:700;color:var(--green);cursor:pointer;font-size:16px}.faq p{color:var(--muted);font-size:15px;line-height:1.65;margin:10px 0 0}
+.final{background:var(--green);border-radius:28px;padding:56px 30px;text-align:center;color:#fff;margin:60px 0 70px;box-shadow:0 30px 70px rgba(20,83,45,.30)}
+.final h2{color:#fff}.final p{color:#c8e6d2;max-width:560px;margin:0 auto 28px;line-height:1.65}
+.final .cta{background:#bbf7d0;color:var(--green)}.final .cta .arr{color:var(--green)}
+footer{padding:0 0 40px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}footer a{text-decoration:underline}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.gallery,.steps,.inside{grid-template-columns:1fr}.stores{grid-template-columns:repeat(2,1fr)}.stage{min-height:480px}.rev{left:0}.count{right:0}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <span class="badge">For UK students</span>
-    <h1>Every deadline.<br>One simple tracker.</h1>
-    <p class="lead">Stop relying on memory and random notes. The Assignment &amp; Revision Tracker puts every essay, exam and revision session in one clean sheet — so you always know what’s next.</p>
-    <p>
-      <a class="cta" href="https://buy.stripe.com/9B63cpf8C3EX5nH84lbMQ0e">Get the tracker — £4.99</a>
-      <span class="price">One-time payment. Instant download. Works in Google Sheets &amp; Excel.</span>
-    </p>
+<div class="wrap">
+<nav class="nav"><div class="navin"><a class="brand" href="#top"><span class="logo">AT</span> ASSIGNMENT TRACKER</a><span class="navprice">£4.99</span><a class="navsupport" href="mailto:bossukhraj@gmail.com">Support</a></div></nav>
 
-    <div class="proof">
-      <div><b>5</b>ready-to-use sheets</div>
-      <div><b>2 min</b>to set up your term</div>
-      <div><b>£4.99</b>once, yours forever</div>
-    </div>
+<header class="hero" id="top">
+<div>
+<span class="badge"><i></i> For UK students</span>
+<h1>Every deadline. One simple tracker.</h1>
+<p class="sub">Stop relying on memory and random notes. Essays, exams and revision sessions in one clean sheet — so you always know what’s next.</p>
+<div class="ctas"><a class="cta" href="https://buy.stripe.com/9B63cpf8C3EX5nH84lbMQ0e">Get the tracker — £4.99 <span class="arr">→</span></a><a class="ghost" href="#inside">See what's inside</a></div>
+<p class="fine">Digital product, supplied straight after payment. By paying you agree supply starts immediately. Works in Google Sheets and Excel. Faulty file? Email bossukhraj@gmail.com.</p>
+</div>
+<div class="stage" aria-label="Preview of the assignment tracker, exam countdown and revision log">
+<div class="count"><div style="font-size:11px;letter-spacing:.14em;font-weight:800;color:#15803d">EXAM COUNTDOWN</div><div class="big">12 weeks</div><div>Learn → practice → timed papers</div></div>
+<div class="sheet"><h4>Assignment Tracker</h4><div class="sm">Google Sheets / Excel CSV — examples inside</div>
+<table><tr><th>Module</th><th>Assignment</th><th>Due</th><th>Status</th></tr>
+<tr><td>Contract</td><td>Essay 1</td><td>14 Nov</td><td><span class="pill p1">In Progress</span></td></tr>
+<tr><td>Tort</td><td>Problem Q</td><td>2 Dec</td><td><span class="pill p2">Not Started</span></td></tr>
+<tr><td>Public</td><td>MCQ Test</td><td>20 Oct</td><td><span class="pill p3">Submitted · 68</span></td></tr></table></div>
+<div class="rev"><div class="k">REVISION LOG</div><div class="big">2 Pomodoros</div><div class="s">25 min focus · 5 min break. Log minutes, confidence and what to revisit.</div></div>
+<div class="pricebadge"><div class="p">£4.99</div><div class="o">ONE-OFF · INSTANT</div></div>
+</div>
+</header>
 
-    <div class="grid">
-      <div class="card">
-        <div class="kicker">01 / Deadlines</div>
-        <h3>Assignment Tracker</h3>
-        <p>Module, title, deadline, weight, status and next step — all in one view. No more “wait, that was due today?”</p>
-      </div>
-      <div class="card">
-        <div class="kicker">02 / Exams</div>
-        <h3>Exam Countdown Planner</h3>
-        <p>12-week and 4-week countdown plans with weekly targets, so revision is spread out instead of last-minute panic.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">03 / Revision</div>
-        <h3>Revision Session Log</h3>
-        <p>Track what you studied, how long, and what to revisit. Includes Pomodoro blocks and confidence rating.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">04 / Grades</div>
-        <h3>Grade Calculator</h3>
-        <p>Simple weighted-grade formula plus “what do I need?” helper for each module.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">05 / Weekly</div>
-        <h3>Weekly Checklist</h3>
-        <p>A calm Monday-morning view: due this week, study blocks, and one priority per day.</p>
-      </div>
-      <div class="card">
-        <div class="kicker">Bonus</div>
-        <h3>Printable Pack</h3>
-        <p>Clean printable versions if you prefer paper. Print once, reuse every week.</p>
-      </div>
-    </div>
+<div class="stats">
+<div class="stat"><b>5</b><span>SHEETS &amp; PLANS</span></div>
+<div class="stat"><b>2 files</b><span>CSV DOWNLOADS</span></div>
+<div class="stat"><b>12-wk</b><span>EXAM PLAN</span></div>
+<div class="stat"><b>Live</b><span>GRADE MATHS</span></div>
+<div class="stat"><b>£4.99</b><span>ONE-OFF</span></div>
+<div class="stat"><b>2 min</b><span>TO SET UP</span></div>
+</div>
 
-    <section class="section">
-      <h2>What you get</h2>
-      <ul>
-        <li>Assignment tracker (CSV for Google Sheets / Excel, plus copy-paste table)</li>
-        <li>Exam countdown: 12-week and 4-week plans</li>
-        <li>Revision log with Pomodoro tracker</li>
-        <li>Weighted grade calculator + “what do I need?” guide</li>
-        <li>Weekly checklist and setup guide</li>
-      </ul>
-      <div class="note"><strong>Set up in 2 minutes.</strong> Open the file, add your modules and deadlines, and you’re organised for the term.</div>
-    </section>
+<section id="inside">
+<div class="eyebrow">Inside the pack</div><h2>See it before you buy it</h2>
+<p class="lead2">Two downloadable sheets plus countdown plans, grade calculator guide and a printable weekly checklist. Set up your whole term in minutes.</p>
+<div class="gallery">
+<div class="panel"><div class="mini"><b>Contract</b> · Essay · 30% · In Progress<br/><b>Tort</b> · Problem Q · 40% · Not Started<br/><span class="g">Next step:</span> finish research</div><h3>Assignment Tracker</h3><p>One row per piece: module, deadline, weight, status, next step and grade. Sort by deadline every Monday.</p></div>
+<div class="panel"><div class="mini"><b>Weeks 12–9:</b> learn content<br/><b>Weeks 8–5:</b> practice questions<br/><b>Weeks 4–2:</b> timed past papers</div><h3>Exam Countdown</h3><p>12-week and 4-week plans so revision spreads out instead of becoming last-minute panic.</p></div>
+<div class="panel"><div class="mini"><b>50 min</b> · 2 Pomodoros · Confidence 3/5<br/><b>25 min</b> · 1 Pomodoro · Confidence 4/5<br/><span class="g">Revisit?</span> Yes — case law</div><h3>Revision Log</h3><p>Track minutes, Pomodoro blocks and confidence. Change method when confidence stays low.</p></div>
+</div>
+</section>
 
-    <section class="section">
-      <h2>For the student who’s tired of last-minute stress</h2>
-      <p class="lead" style="font-size:18px">You don’t need a new system. You need one sheet that shows the truth — then you just work down the list.</p>
-      <p><a class="cta" href="https://buy.stripe.com/9B63cpf8C3EX5nH84lbMQ0e">Get the tracker — £4.99</a></p>
-    </section>
+<section><div class="eyebrow">How it works</div><h2>Set up once. Never panic again.</h2>
+<div class="steps">
+<div class="step"><div class="n">01</div><h3>Download</h3><p>Pay once, both CSV files open instantly after payment.</p></div>
+<div class="step"><div class="n">02</div><h3>Add your term</h3><p>Delete the examples, add modules and deadlines from your handbooks.</p></div>
+<div class="step"><div class="n">03</div><h3>Work down the list</h3><p>Log revision, check grades, review every Monday. Nearest deadline first.</p></div>
+</div></section>
 
-    <div class="footer">
-      <p>Digital product. Instant access after payment. For personal use only. Questions: bossukhraj@gmail.com</p>
-    </div>
-  </main>
+<section><div class="eyebrow">Everything included</div><h2>Five tools, one price</h2>
+<div class="inside">
+<div class="item"><div class="ic">01</div><div><h4>Assignment Tracker</h4><p>CSV for Google Sheets/Excel with status and next-step columns.</p></div></div>
+<div class="item"><div class="ic">02</div><div><h4>Exam Countdown Planner</h4><p>12-week calm plan and 4-week emergency plan.</p></div></div>
+<div class="item"><div class="ic">03</div><div><h4>Revision Session Log</h4><p>Pomodoro tracker with confidence rating and revisit flags.</p></div></div>
+<div class="item"><div class="ic">04</div><div><h4>Grade Calculator Guide</h4><p>Weighted-grade maths plus the “what do I need?” formula.</p></div></div>
+<div class="item"><div class="ic">05</div><div><h4>Weekly Checklist</h4><p>One priority per day, due-this-week view. Print or copy it.</p></div></div>
+<div class="item"><div class="ic">★</div><div><h4>2-Minute Setup Guide</h4><p>Step-by-step for Sheets and Excel, filters and freeze panes.</p></div></div>
+</div></section>
+
+<section><div class="eyebrow">More from the same store</div><h2>Students also grab</h2>
+<div class="stores">
+<a class="store s1" href="https://mealmatestudent.vercel.app/"><span>Student cookbook · 76 pages</span><b>MealMate</b><span class="pr">£3.99</span></a>
+<a class="store s2" href="https://student-job-win-pack.vercel.app/"><span>CV · cover letter · interview</span><b>Job-Win Pack</b><span class="pr">£5.00</span></a>
+<a class="store s3" href="https://law-student-os.vercel.app/"><span>IRAC · case briefs · calculator</span><b>Law Student OS</b><span class="pr">£7.99</span></a>
+<a class="store s4" href="https://rox-wallpaper-store.vercel.app/"><span>Premium phone wallpapers</span><b>ROX</b><span class="pr">from £2.99</span></a>
+</div></section>
+
+<section><div class="eyebrow">Questions</div><h2>Quick answers</h2>
+<div class="faq">
+<details><summary>What do I actually get?</summary><p>Two CSV downloads (assignment tracker + revision log) plus exam countdown plans, grade guide and weekly checklist on the pack page. Open in Google Sheets or Excel.</p></details>
+<details><summary>When do I get it?</summary><p>Straight after payment — the pack page opens automatically with your downloads.</p></details>
+<details><summary>Do I need Excel?</summary><p>No. Google Sheets (free) opens the files perfectly, as does Excel or Numbers.</p></details>
+<details><summary>What if a file does not work?</summary><p>Email bossukhraj@gmail.com and it will be fixed or replaced.</p></details>
+</div></section>
+
+<div class="final"><h2>One sheet that shows the truth. Then just work down it.</h2><p>Set up in 2 minutes, organised for the whole term.</p><a class="cta" href="https://buy.stripe.com/9B63cpf8C3EX5nH84lbMQ0e">Get the tracker — £4.99 <span class="arr">→</span></a></div>
+</div>
+<footer>Assignment &amp; Revision Tracker · Instant delivery after payment · For personal use only<br/><a href="mailto:bossukhraj@gmail.com">Support: bossukhraj@gmail.com</a> · <a href="https://mealmatestudent.vercel.app/">MealMate</a> · <a href="https://rox-wallpaper-store.vercel.app/">ROX</a> · © 2026</footer>
 </body>
 </html>
